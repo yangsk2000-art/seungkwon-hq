@@ -1,11 +1,11 @@
 {
   "hq_name": "승권 대장 본부",
   "owner_label": "승권 대장님 전용",
-  "updated_at": "2026-12-03 05:18:56",
+  "updated_at": "2026-12-03 06:19:04",
   "stats": {
     "active_schedules": 15,
     "paused_schedules": 18,
-    "today_completed": 2,
+    "today_completed": 3,
     "agents_online": 4,
     "agents_total": 5,
     "rooms_active": 3
@@ -74,19 +74,9 @@
       "schedule": "1h",
       "state": "active",
       "agent": "admin",
-      "last_run": "2026-12-03 04:18",
-      "next_run": "2026-12-03 05:18",
+      "last_run": "2026-12-03 05:18",
+      "next_run": "2026-12-03 06:18",
       "summary": "기록 없음"
-    },
-    {
-      "id": "📝-구글-블로거-애드센스-매일-오전-6시-발행",
-      "title": "📝 구글 블로거 애드센스 매일 오전 6시 발행",
-      "schedule": "정기/예약",
-      "state": "active",
-      "agent": "content",
-      "last_run": "2026-12-02 06:00",
-      "next_run": "2026-12-03 06:00",
-      "summary": "산출물: work/blogger/2026-12-01/ (hero.jpg, info1_compare.jpg, info2_living.jpg, info3_flow.jpg, hero_raw.png, post.html, final.html, final.b64"
     },
     {
       "id": "my-day-preparation",
@@ -157,6 +147,16 @@
       "last_run": "2026-12-02 18:00",
       "next_run": "2026-12-03 12:00",
       "summary": "다음 회차는 2026-12-03 12:00이며 규칙상 **서정적인 곡(발라드)** 차례(12-02 18:00 「셔터 내리고 RUN」이 신나는 곡이었으므로 교차). 단, Suno 다운로드 잔여 0이라 진행하려면 승권 님 결정이 필요하다."
+    },
+    {
+      "id": "📝-구글-블로거-애드센스-매일-오전-6시-발행",
+      "title": "📝 구글 블로거 애드센스 매일 오전 6시 발행",
+      "schedule": "정기/예약",
+      "state": "active",
+      "agent": "content",
+      "last_run": "2026-12-03 06:00",
+      "next_run": "2026-12-04 06:00",
+      "summary": "산출물: work/blogger/2026-12-01/ (hero.jpg, info1_compare.jpg, info2_living.jpg, info3_flow.jpg, hero_raw.png, post.html, final.html, final.b64"
     },
     {
       "id": "📝-네이버-블로그-매일-오전-6시-발행",
@@ -401,16 +401,10 @@
   ],
   "upcoming_runs": [
     {
-      "time": "2026-12-03 05:18",
+      "time": "2026-12-03 06:18",
       "title": "🔄 승권 대장 본부 대시보드 동기화",
       "type": "자동 스케줄",
       "agent": "admin"
-    },
-    {
-      "time": "2026-12-03 06:00",
-      "title": "📝 구글 블로거 애드센스 매일 오전 6시 발행",
-      "type": "자동 스케줄",
-      "agent": "content"
     },
     {
       "time": "2026-12-03 06:58",
@@ -453,6 +447,12 @@
       "title": "🎵 SeeReal Music 매일 12시·18시 뮤직비디오 업로드",
       "type": "자동 스케줄",
       "agent": "admin"
+    },
+    {
+      "time": "2026-12-04 06:00",
+      "title": "📝 구글 블로거 애드센스 매일 오전 6시 발행",
+      "type": "자동 스케줄",
+      "agent": "content"
     },
     {
       "time": "2026-12-04 06:00",
