@@ -1,11 +1,11 @@
 {
   "hq_name": "승권 대장 본부",
   "owner_label": "승권 대장님 전용",
-  "updated_at": "2026-12-05 23:38:35",
+  "updated_at": "2026-12-06 00:19:06",
   "stats": {
-    "active_schedules": 18,
+    "active_schedules": 19,
     "paused_schedules": 19,
-    "today_completed": 9,
+    "today_completed": 0,
     "agents_online": 4,
     "agents_total": 5,
     "rooms_active": 3
@@ -19,8 +19,8 @@
       "emoji": "🐯",
       "status": "online",
       "status_label": "지휘 중",
-      "tasks_count": 18,
-      "highlight": "활성 18개 작업 총괄 · 12/05 23:38 동기화"
+      "tasks_count": 19,
+      "highlight": "활성 19개 작업 총괄 · 12/06 00:19 동기화"
     },
     {
       "id": "content",
@@ -63,7 +63,7 @@
       "emoji": "🐰",
       "status": "standby",
       "status_label": "대기 중",
-      "tasks_count": 8,
+      "tasks_count": 9,
       "highlight": "최근: 🔄 승권 대장 본부 대시보드 동기화 (2026-12-05 23:18)"
     }
   ],
@@ -76,6 +76,16 @@
       "agent": "admin",
       "last_run": "2026-12-05 23:18",
       "next_run": "2026-12-06 00:18",
+      "summary": "기록 없음"
+    },
+    {
+      "id": "📬-담을래-출고지·반품-주소-문의-회신-감시",
+      "title": "📬 담을래 출고지·반품 주소 문의 회신 감시",
+      "schedule": "30m",
+      "state": "active",
+      "agent": "admin",
+      "last_run": null,
+      "next_run": "2026-12-06 00:42",
       "summary": "기록 없음"
     },
     {
@@ -447,6 +457,12 @@
       "agent": "admin"
     },
     {
+      "time": "2026-12-06 00:42",
+      "title": "📬 담을래 출고지·반품 주소 문의 회신 감시",
+      "type": "자동 스케줄",
+      "agent": "admin"
+    },
+    {
       "time": "2026-12-06 01:13",
       "title": "📱 폴드8 가입·시세 및 특가 감시",
       "type": "자동 스케줄",
@@ -503,12 +519,6 @@
     {
       "time": "2026-12-07 06:00",
       "title": "📝 네이버 블로그 주 3회(월·수·금) 오전 6시 발행",
-      "type": "자동 스케줄",
-      "agent": "content"
-    },
-    {
-      "time": "2026-12-07 06:23",
-      "title": "📝 티스토리 생활혜택·할인 주 3회 발행",
       "type": "자동 스케줄",
       "agent": "content"
     }
@@ -656,25 +666,25 @@
     },
     {
       "id": "note-2",
-      "text": "📱 폴드8 가입·시세 및 특가 감시 (2026-12-06 01:13 예정)",
+      "text": "📬 담을래 출고지·반품 주소 문의 회신 감시 (2026-12-06 00:42 예정)",
       "done": false,
       "tag": "예정"
     },
     {
       "id": "note-3",
-      "text": "📝 구글 블로거 애드센스 매일 오전 6시 발행 (2026-12-06 06:00 예정)",
+      "text": "📱 폴드8 가입·시세 및 특가 감시 (2026-12-06 01:13 예정)",
       "done": false,
       "tag": "예정"
     },
     {
       "id": "note-4",
-      "text": "☀️ 아침 브리핑 (2026-12-06 06:58 예정)",
+      "text": "📝 구글 블로거 애드센스 매일 오전 6시 발행 (2026-12-06 06:00 예정)",
       "done": false,
       "tag": "예정"
     },
     {
       "id": "note-5",
-      "text": "📊 블로그 3곳 검색·조회수 점검 및 개선 (2026-12-06 07:05 예정)",
+      "text": "☀️ 아침 브리핑 (2026-12-06 06:58 예정)",
       "done": false,
       "tag": "예정"
     }
