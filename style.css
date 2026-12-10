@@ -636,3 +636,148 @@ body {
   cursor: pointer;
   font-size: 12px;
 }
+
+/* Directives Board */
+.badge.progress { background: #eff6ff; color: #1d4ed8; }
+
+.directive-filters {
+  margin-bottom: 12px;
+  flex-wrap: wrap;
+}
+
+.dfilter-btn {
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--muted);
+  border-radius: 999px;
+  padding: 5px 10px;
+  font-size: 11px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.dfilter-btn.active {
+  background: var(--accent);
+  color: #fff;
+  border-color: var(--accent);
+}
+
+.directive-list {
+  margin-bottom: 16px;
+}
+
+.directive-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 14px;
+  box-shadow: 0 3px 10px rgba(72, 46, 20, 0.04);
+}
+
+.progress-track {
+  height: 10px;
+  background: #efe6d8;
+  border-radius: 999px;
+  overflow: hidden;
+  margin: 8px 0 4px;
+}
+
+.progress-fill {
+  height: 100%;
+  background: linear-gradient(135deg, #9d591b, #7d410e);
+  border-radius: 999px;
+  transition: width 0.3s ease;
+}
+
+.directive-progress-text {
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--accent);
+  margin-bottom: 6px;
+}
+
+.directive-form-block {
+  margin-top: 4px;
+}
+
+.directive-form {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.directive-form input[type="text"] {
+  border: 1px solid var(--border);
+  background: var(--surface);
+  border-radius: 12px;
+  padding: 10px 12px;
+  font-size: 13px;
+  color: var(--text);
+  width: 100%;
+}
+
+.directive-form-row {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  flex-wrap: wrap;
+}
+
+.directive-form-row select {
+  flex: 1;
+  min-width: 140px;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  border-radius: 12px;
+  padding: 10px 12px;
+  font-size: 13px;
+  color: var(--text);
+}
+
+.directive-form-row input[type="number"] {
+  width: 76px;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  border-radius: 12px;
+  padding: 10px 12px;
+  font-size: 13px;
+  color: var(--text);
+}
+
+.directive-progress-label {
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--muted);
+}
+
+.directive-form-row button {
+  border: none;
+  background: var(--accent-grad);
+  color: #fff;
+  border-radius: 12px;
+  padding: 10px 16px;
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.directive-hint {
+  font-size: 12px;
+  color: var(--muted);
+  margin: 8px 0 0;
+  line-height: 1.6;
+}
+
+.directive-hint code {
+  background: var(--surface-soft);
+  border-radius: 6px;
+  padding: 1px 6px;
+  font-size: 11px;
+}
+
+.directive-export-row {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-top: 8px;
+}

@@ -4,9 +4,84 @@ const state = {
   styleMode: "clay",
   motion: true,
   taskFilter: "active",
+  directiveFilter: "all",
   selectedRoom: "chief",
   userMemos: JSON.parse(localStorage.getItem("seungkwon_hq_memos") || "[]"),
+  localDirectives: JSON.parse(localStorage.getItem("seungkwon_hq_directives") || "[]"),
 };
+
+let autoRefreshTimer = null;
+
+function escapeHtml(s) {
+  return String(s ?? "")
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;")
+    .replace(/'/g, "&#39;");
+}
+
+function directiveBadgeClass(status) {
+  if (status === "완료") return "online";
+  if (status === "진행중") return "progress";
+  if (status === "심사중") return "standby";
+  return "paused"; // 대기
+}
+
+function mergedDirectives() {
+  const fromJson = (state.data?.directives || []).map((d) => ({ ...d, source: "json" }));
+  const local = state.localDirectives.map((d) => ({ ...d, source: "local" }));
+  return [...fromJson, ...local];
+}
+
+function renderDirectives() {
+  const listEl = document.getElementById("directive-list");
+  if (!listEl) return;
+  const all = mergedDirectives();
+  const filtered =
+    state.directiveFilter === "all" ? all : all.filter((d) => d.status === state.directiveFilter);
+
+  document.getElementById("directive-count").textContent = `${filtered.length}건 / 전체 ${all.length}건`;
+  const syncEl = document.getElementById("directive-sync-time");
+  if (syncEl) syncEl.textContent = (state.data?.updated_at || "").slice(5, 16) || "-";
+
+  if (filtered.length === 0) {
+    listEl.innerHTML = `<article class="item-card"><p class="item-desc">해당 상태의 지시가 없어요. 위 필터를 바꾸거나 새 지시를 등록해 보세요.</p></article>`;
+    return;
+  }
+
+  listEl.innerHTML = filtered
+    .map(
+      (d) => `
+      <article class="directive-card">
+        <div class="item-top">
+          <h3 class="item-title">${escapeHtml(d.title)}</h3>
+          <span class="badge ${directiveBadgeClass(d.status)}">${escapeHtml(d.status)}</span>
+        </div>
+        <div class="item-meta">
+          <span>👤 ${escapeHtml(d.owner)}</span>
+          <span>🕒 ${escapeHtml(d.updated_at)}</span>
+          ${d.source === "local" ? `<span>💾 내 브라우저 저장</span>` : ""}
+        </div>
+        <div class="progress-track" role="progressbar" aria-valuenow="${d.progress}" aria-valuemin="0" aria-valuemax="100">
+          <div class="progress-fill" style="width: ${Math.max(0, Math.min(100, d.progress))}%"></div>
+        </div>
+        <div class="directive-progress-text">${d.progress}% 진행</div>
+        ${d.detail ? `<p class="item-desc">${escapeHtml(d.detail)}</p>` : ""}
+      </article>
+    `
+    )
+    .join("");
+}
+
+function saveLocalDirectives() {
+  localStorage.setItem("seungkwon_hq_directives", JSON.stringify(state.localDirectives));
+}
+
+function formatDirectiveTime(date) {
+  const p = (n) => String(n).padStart(2, "0");
+  return `${date.getFullYear()}-${p(date.getMonth() + 1)}-${p(date.getDate())} ${p(date.getHours())}:${p(date.getMinutes())}`;
+}
 
 function switchTab(tabId) {
   state.tab = tabId;
@@ -29,7 +104,7 @@ function updateRoomQuickCard(roomKey) {
   if (!d) return;
 
   if (roomKey === "chief") {
-    titleEl.textContent = "🎯 지휘실 · 씨리얼 본부장";
+    titleEl.textContent = "🎯 지휘실 · 뮤즈 본부장";
     badgeEl.textContent = "지휘 중";
     badgeEl.className = "badge online";
     descEl.textContent = `활성 스케줄 ${d.stats.active_schedules}개, 오늘 완료 ${d.stats.today_completed}건을 총괄하고 있어요.`;
@@ -52,7 +127,7 @@ function updateRoomQuickCard(roomKey) {
     titleEl.textContent = "☕ 라운지 · 대기 메모 & 생활행정";
     badgeEl.textContent = "대기 중";
     badgeEl.className = "badge standby";
-    descEl.textContent = `씨리얼 체크리스트 ${d.system_notes?.length || 0}건과 대장님 메모를 관리할 수 있어요.`;
+    descEl.textContent = `뮤즈 본부장 체크리스트 ${d.system_notes?.length || 0}건과 대장님 메모를 관리할 수 있어요.`;
     goBtn.onclick = () => switchTab("memo");
   }
 }
@@ -168,6 +243,9 @@ function renderAll() {
 
   // Memos
   renderMemos();
+
+  // Directives board
+  renderDirectives();
 }
 
 function renderTasks() {
@@ -245,6 +323,13 @@ async function loadStatus() {
   }
 }
 
+function startAutoRefresh() {
+  if (autoRefreshTimer) return;
+  autoRefreshTimer = setInterval(() => {
+    loadStatus();
+  }, 60000); // 60초마다 data/status.json 다시 불러오기
+}
+
 document.querySelectorAll(".tab-btn").forEach((btn) => {
   btn.addEventListener("click", () => switchTab(btn.dataset.tab));
 });
@@ -310,4 +395,67 @@ document.getElementById("user-memo-list").addEventListener("click", (e) => {
 
 document.getElementById("refresh-btn").addEventListener("click", loadStatus);
 
+// Directives board: 필터
+document.querySelectorAll(".dfilter-btn").forEach((btn) => {
+  btn.addEventListener("click", () => {
+    state.directiveFilter = btn.dataset.directiveFilter;
+    document.querySelectorAll(".dfilter-btn").forEach((b) => b.classList.remove("active"));
+    btn.classList.add("active");
+    renderDirectives();
+  });
+});
+
+// Directives board: 지시 등록 (localStorage 저장)
+document.getElementById("directive-form").addEventListener("submit", (e) => {
+  e.preventDefault();
+  const title = document.getElementById("directive-title").value.trim();
+  if (!title) return;
+  const owner = document.getElementById("directive-owner").value;
+  const progress = Math.max(0, Math.min(100, Number(document.getElementById("directive-progress").value) || 0));
+  const status = progress >= 100 ? "완료" : progress <= 0 ? "대기" : "진행중";
+  state.localDirectives.unshift({
+    id: `local-${Date.now()}`,
+    title,
+    from: "승권 대장님",
+    owner,
+    status,
+    progress,
+    updated_at: formatDirectiveTime(new Date()),
+    detail: "직접 등록한 지시",
+  });
+  saveLocalDirectives();
+  document.getElementById("directive-title").value = "";
+  document.getElementById("directive-progress").value = "0";
+  renderDirectives();
+});
+
+// Directives board: JSON 내보내기
+function exportDirectivesJSON() {
+  return JSON.stringify(mergedDirectives(), null, 2);
+}
+
+document.getElementById("directive-export-copy").addEventListener("click", async () => {
+  const msg = document.getElementById("directive-export-msg");
+  const text = exportDirectivesJSON();
+  try {
+    await navigator.clipboard.writeText(text);
+    msg.textContent = "✅ 클립보드에 복사했어요. data/status.json의 directives 배열에 붙여넣고 GitHub에 올리면 다른 기기에도 반영돼요.";
+  } catch (err) {
+    msg.textContent = "⚠️ 복사에 실패했어요. 아래 파일 다운로드를 이용해 주세요.";
+  }
+});
+
+document.getElementById("directive-export-download").addEventListener("click", () => {
+  const msg = document.getElementById("directive-export-msg");
+  const blob = new Blob([exportDirectivesJSON()], { type: "application/json" });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement("a");
+  a.href = url;
+  a.download = "directives.json";
+  a.click();
+  URL.revokeObjectURL(url);
+  msg.textContent = "✅ directives.json을 받았어요. data/status.json의 directives 배열에 붙여넣고 GitHub에 올리면 다른 기기에도 반영돼요.";
+});
+
 loadStatus();
+startAutoRefresh();
