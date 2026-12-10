@@ -1,7 +1,7 @@
 {
   "hq_name": "승권 대장 본부",
   "owner_label": "승권 대장님 전용",
-  "updated_at": "2026-12-10 08:58:00",
+  "updated_at": "2026-12-10 09:13:47",
   "stats": {
     "active_schedules": 19,
     "paused_schedules": 25,
@@ -24,10 +24,10 @@
     },
     {
       "id": "deputy",
-      "name": "피클 실장",
+      "name": "씨리얼 실장",
       "role": "콘텐츠 발행 실무 총괄 · 네이버·티스토리·블로거",
       "room": "작업실 A",
-      "emoji": "🥒",
+      "emoji": "🐯",
       "status": "online",
       "status_label": "가동 중",
       "tasks_count": 3,
@@ -36,7 +36,7 @@
     {
       "id": "content",
       "name": "콘텐츠 비서",
-      "role": "피클 실장 직속 · 네이버 · 티스토리 · 블로거 발행/SEO",
+      "role": "씨리얼 실장 직속 · 네이버 · 티스토리 · 블로거 발행/SEO",
       "room": "작업실 A",
       "emoji": "🐑",
       "status": "online",
@@ -803,7 +803,7 @@
       "id": "dir-05",
       "title": "블로그 3곳 매일 발행(네이버·티스토리·블로거)",
       "from": "승권 대장님",
-      "owner": "피클 실장",
+      "owner": "씨리얼 실장",
       "status": "진행중",
       "progress": 50,
       "updated_at": "2026-12-10 06:00",
