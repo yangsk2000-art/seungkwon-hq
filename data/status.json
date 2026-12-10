@@ -1,31 +1,42 @@
 {
   "hq_name": "승권 대장 본부",
   "owner_label": "승권 대장님 전용",
-  "updated_at": "2026-12-10 08:18:49",
+  "updated_at": "2026-12-10 08:58:00",
   "stats": {
     "active_schedules": 19,
     "paused_schedules": 25,
     "today_completed": 8,
-    "agents_online": 4,
-    "agents_total": 5,
+    "agents_online": 5,
+    "agents_total": 6,
     "rooms_active": 3
   },
   "agents": [
     {
       "id": "chief",
-      "name": "씨리얼 본부장",
+      "name": "뮤즈 본부장",
       "role": "총괄 지휘 · 브리핑 · 조율",
       "room": "지휘실",
-      "emoji": "🐯",
+      "emoji": "✨",
       "status": "online",
       "status_label": "지휘 중",
       "tasks_count": 19,
-      "highlight": "활성 19개 작업 총괄 · 12/10 08:18 동기화"
+      "highlight": "활성 19개 작업 총괄 · 12/10 08:58 동기화"
+    },
+    {
+      "id": "deputy",
+      "name": "피클 실장",
+      "role": "콘텐츠 발행 실무 총괄 · 네이버·티스토리·블로거",
+      "room": "작업실 A",
+      "emoji": "🥒",
+      "status": "online",
+      "status_label": "가동 중",
+      "tasks_count": 3,
+      "highlight": "오늘 블로그 3곳(네이버·티스토리·블로거) 매일 발행 총괄"
     },
     {
       "id": "content",
       "name": "콘텐츠 비서",
-      "role": "네이버 · 티스토리 · 블로거 발행/SEO",
+      "role": "피클 실장 직속 · 네이버 · 티스토리 · 블로거 발행/SEO",
       "room": "작업실 A",
       "emoji": "🐑",
       "status": "online",
@@ -745,6 +756,78 @@
       "name": "Apple Calendar",
       "status": "캐시 유지",
       "ok": true
+    }
+  ],
+  "directives": [
+    {
+      "id": "dir-01",
+      "title": "테무 황금향 5kg 혼합과 14,835원 적용",
+      "from": "승권 대장님",
+      "owner": "뮤즈 본부장",
+      "status": "완료",
+      "progress": 100,
+      "updated_at": "2026-12-10 08:52",
+      "detail": "목록에 적용 확인됨"
+    },
+    {
+      "id": "dir-02",
+      "title": "테무 황금향 2kg 10,740원·고구마 5kg 12,900원 신규 SKU 제출",
+      "from": "승권 대장님",
+      "owner": "뮤즈 본부장",
+      "status": "심사중",
+      "progress": 70,
+      "updated_at": "2026-12-10 08:52",
+      "detail": "테무 심사 중, 승인 후 10kg 중지"
+    },
+    {
+      "id": "dir-03",
+      "title": "테무 고구마 10kg 판매 중지",
+      "from": "승권 대장님",
+      "owner": "뮤즈 본부장",
+      "status": "대기",
+      "progress": 0,
+      "updated_at": "2026-12-10 08:52",
+      "detail": "5kg 승인 확인 후 중지"
+    },
+    {
+      "id": "dir-04",
+      "title": "Muse 초대코드 Threads·인스타 감시(6시간마다)",
+      "from": "승권 대장님",
+      "owner": "뮤즈 본부장",
+      "status": "진행중",
+      "progress": 60,
+      "updated_at": "2026-12-10 08:53",
+      "detail": "다음 확인 10:51"
+    },
+    {
+      "id": "dir-05",
+      "title": "블로그 3곳 매일 발행(네이버·티스토리·블로거)",
+      "from": "승권 대장님",
+      "owner": "피클 실장",
+      "status": "진행중",
+      "progress": 50,
+      "updated_at": "2026-12-10 06:00",
+      "detail": "오늘 06:00 블로거 발행 완료"
+    },
+    {
+      "id": "dir-06",
+      "title": "5만원 예산 수익사업 — Kmong 전자책 '매일 블로그 포스팅 루틴 팩'",
+      "from": "승권 대장님",
+      "owner": "뮤즈 본부장",
+      "status": "진행중",
+      "progress": 40,
+      "updated_at": "2026-12-10 08:00",
+      "detail": "PDF 제작 대기, 지출 0원"
+    },
+    {
+      "id": "dir-07",
+      "title": "공무원 대상 Muse 강의 커리큘럼·만화 제작",
+      "from": "승권 대장님",
+      "owner": "뮤즈 본부장",
+      "status": "완료",
+      "progress": 100,
+      "updated_at": "2026-12-10 08:53",
+      "detail": "PDF 12쪽 + 웹 만화 완성"
     }
   ]
 }
