@@ -781,3 +781,58 @@ body {
   flex-wrap: wrap;
   margin-top: 8px;
 }
+
+/* Real-time Reports (테무 비서 보고) */
+.report-block {
+  margin-bottom: 16px;
+}
+
+.report-block h3 .sub-count {
+  font-size: 12px;
+  color: var(--muted);
+  font-weight: 700;
+}
+
+.report-list {
+  margin: 12px 0;
+}
+
+.report-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 14px;
+  box-shadow: 0 3px 10px rgba(72, 46, 20, 0.04);
+  border-left: 4px solid var(--border);
+}
+
+.report-card:has(.level-urgent) {
+  border-left-color: #dc2626;
+}
+
+.report-card:has(.level-warn) {
+  border-left-color: #d97706;
+}
+
+.report-card:has(.level-info) {
+  border-left-color: #2563eb;
+}
+
+.badge.level-info {
+  background: #eff6ff;
+  color: #1d4ed8;
+}
+
+.badge.level-warn {
+  background: var(--amber-bg);
+  color: #b45309;
+}
+
+.badge.level-urgent {
+  background: #fef2f2;
+  color: #b91c1c;
+}
+
+.report-form {
+  margin-top: 4px;
+}

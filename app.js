@@ -8,6 +8,7 @@ const state = {
   selectedRoom: "chief",
   userMemos: JSON.parse(localStorage.getItem("seungkwon_hq_memos") || "[]"),
   localDirectives: JSON.parse(localStorage.getItem("seungkwon_hq_directives") || "[]"),
+  localReports: JSON.parse(localStorage.getItem("seungkwon_hq_reports") || "[]"),
 };
 
 let autoRefreshTimer = null;
@@ -76,6 +77,55 @@ function renderDirectives() {
 
 function saveLocalDirectives() {
   localStorage.setItem("seungkwon_hq_directives", JSON.stringify(state.localDirectives));
+}
+
+function reportLevelBadgeClass(level) {
+  if (level === "긴급") return "level-urgent";
+  if (level === "주의") return "level-warn";
+  return "level-info"; // 정보
+}
+
+function mergedReports() {
+  const fromJson = (state.data?.reports || []).map((r) => ({ ...r, source: "json" }));
+  const local = state.localReports.map((r) => ({ ...r, source: "local" }));
+  // 최신순 정렬 (시간 내림차순, 같은 시간이면 기존 순서 유지)
+  return [...fromJson, ...local].sort((a, b) => String(b.time || "").localeCompare(String(a.time || "")));
+}
+
+function renderReports() {
+  const listEl = document.getElementById("report-list");
+  if (!listEl) return;
+  const all = mergedReports();
+
+  document.getElementById("report-count").textContent = `${all.length}건`;
+
+  if (all.length === 0) {
+    listEl.innerHTML = `<article class="item-card"><p class="item-desc">아직 보고가 없어요. 아래에서 새 보고를 등록해 보세요.</p></article>`;
+    return;
+  }
+
+  listEl.innerHTML = all
+    .map(
+      (r) => `
+      <article class="report-card">
+        <div class="item-top">
+          <h3 class="item-title">${escapeHtml(r.title)}</h3>
+          <span class="badge ${reportLevelBadgeClass(r.level)}">${escapeHtml(r.level)}</span>
+        </div>
+        <div class="item-meta">
+          <span>👤 ${escapeHtml(r.agent || "테무 비서")}</span>
+          <span>🕒 ${escapeHtml(r.time)}</span>
+          ${r.source === "local" ? `<span>💾 내 브라우저 저장</span>` : ""}
+        </div>
+        <p class="item-desc">${escapeHtml(r.detail)}</p>
+      </article>
+    `
+    )
+    .join("");
+}
+
+function saveLocalReports() {
+  localStorage.setItem("seungkwon_hq_reports", JSON.stringify(state.localReports));
 }
 
 function formatDirectiveTime(date) {
@@ -246,6 +296,9 @@ function renderAll() {
 
   // Directives board
   renderDirectives();
+
+  // Real-time reports (테무 비서 보고)
+  renderReports();
 }
 
 function renderTasks() {
@@ -429,17 +482,45 @@ document.getElementById("directive-form").addEventListener("submit", (e) => {
   renderDirectives();
 });
 
-// Directives board: JSON 내보내기
-function exportDirectivesJSON() {
-  return JSON.stringify(mergedDirectives(), null, 2);
+// Real-time reports: 보고 등록 (localStorage 저장)
+document.getElementById("report-form").addEventListener("submit", (e) => {
+  e.preventDefault();
+  const title = document.getElementById("report-title").value.trim();
+  const detail = document.getElementById("report-detail").value.trim();
+  if (!title || !detail) return;
+  const level = document.getElementById("report-level").value;
+  state.localReports.unshift({
+    id: `local-rep-${Date.now()}`,
+    time: formatDirectiveTime(new Date()),
+    agent: "테무 비서",
+    title,
+    detail,
+    level,
+  });
+  saveLocalReports();
+  document.getElementById("report-title").value = "";
+  document.getElementById("report-detail").value = "";
+  renderReports();
+});
+
+// Directives board: JSON 내보내기 (지시 + 보고 함께)
+function exportBoardJSON() {
+  return JSON.stringify(
+    {
+      directives: mergedDirectives(),
+      reports: mergedReports(),
+    },
+    null,
+    2
+  );
 }
 
 document.getElementById("directive-export-copy").addEventListener("click", async () => {
   const msg = document.getElementById("directive-export-msg");
-  const text = exportDirectivesJSON();
+  const text = exportBoardJSON();
   try {
     await navigator.clipboard.writeText(text);
-    msg.textContent = "✅ 클립보드에 복사했어요. data/status.json의 directives 배열에 붙여넣고 GitHub에 올리면 다른 기기에도 반영돼요.";
+    msg.textContent = "✅ 클립보드에 복사했어요. data/status.json의 directives·reports 배열에 붙여넣고 GitHub에 올리면 다른 기기에도 반영돼요.";
   } catch (err) {
     msg.textContent = "⚠️ 복사에 실패했어요. 아래 파일 다운로드를 이용해 주세요.";
   }
@@ -447,14 +528,14 @@ document.getElementById("directive-export-copy").addEventListener("click", async
 
 document.getElementById("directive-export-download").addEventListener("click", () => {
   const msg = document.getElementById("directive-export-msg");
-  const blob = new Blob([exportDirectivesJSON()], { type: "application/json" });
+  const blob = new Blob([exportBoardJSON()], { type: "application/json" });
   const url = URL.createObjectURL(blob);
   const a = document.createElement("a");
   a.href = url;
-  a.download = "directives.json";
+  a.download = "hq-board.json";
   a.click();
   URL.revokeObjectURL(url);
-  msg.textContent = "✅ directives.json을 받았어요. data/status.json의 directives 배열에 붙여넣고 GitHub에 올리면 다른 기기에도 반영돼요.";
+  msg.textContent = "✅ hq-board.json을 받았어요. data/status.json의 directives·reports 배열에 붙여넣고 GitHub에 올리면 다른 기기에도 반영돼요.";
 });
 
 loadStatus();

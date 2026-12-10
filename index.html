@@ -117,7 +117,7 @@
     <section id="tab-agents" class="tab-panel">
       <div class="section-head">
         <h2>📊 비서현황 · 파트별 전담 AI</h2>
-        <span class="sub-count">6명 편성</span>
+        <span class="sub-count">7명 편성</span>
       </div>
       <div id="agent-list" class="agent-grid"></div>
     </section>
@@ -173,6 +173,24 @@
         <span class="stat-pill muted">🕒 마지막 동기화 <span id="directive-sync-time">-</span></span>
       </div>
 
+      <div class="schedule-block report-block">
+        <h3>📡 실시간 보고 <span class="sub-count" id="report-count">0건</span></h3>
+        <div id="report-list" class="card-stack report-list"></div>
+        <form id="report-form" class="directive-form report-form">
+          <input id="report-title" type="text" placeholder="보고 제목을 입력하세요 (예: 고구마 5kg 심사 승인됨)" maxlength="120" required />
+          <input id="report-detail" type="text" placeholder="보고 내용을 입력하세요" maxlength="200" required />
+          <div class="directive-form-row">
+            <select id="report-level" aria-label="보고 수준">
+              <option>정보</option>
+              <option>주의</option>
+              <option>긴급</option>
+            </select>
+            <button type="submit">보고 추가</button>
+          </div>
+        </form>
+        <p class="directive-hint">등록한 보고는 이 브라우저의 localStorage에 저장돼 새로고침해도 남아요. 최신순으로 위에 보여요.</p>
+      </div>
+
       <div class="filter-pills directive-filters" role="group" aria-label="지시 상태 필터">
         <button class="dfilter-btn active" data-directive-filter="all">전체</button>
         <button class="dfilter-btn" data-directive-filter="진행중">진행중</button>
@@ -191,6 +209,7 @@
             <select id="directive-owner" aria-label="담당자">
               <option>뮤즈 본부장</option>
               <option>씨리얼 실장</option>
+              <option>테무 비서</option>
               <option>콘텐츠 비서</option>
               <option>이벤트 비서</option>
               <option>레이더 비서</option>
@@ -206,7 +225,7 @@
 
       <div class="schedule-block">
         <h3>📤 JSON 내보내기</h3>
-        <p class="directive-hint">현재 지시 목록을 directives JSON으로 복사하거나 파일로 받아요. 복사한 내용을 <code>data/status.json</code>의 <code>directives</code> 배열에 붙여넣어 GitHub에 올리면, 다른 기기에서도 같은 지시보드가 보여요.</p>
+        <p class="directive-hint">현재 지시·보고 목록을 JSON으로 복사하거나 파일로 받아요. 복사한 내용을 <code>data/status.json</code>의 <code>directives</code>·<code>reports</code> 배열에 붙여넣어 GitHub에 올리면, 다른 기기에서도 같은 지시보드와 실시간 보고가 보여요.</p>
         <div class="directive-export-row">
           <button id="directive-export-copy" class="chip-btn">📋 JSON 복사</button>
           <button id="directive-export-download" class="chip-btn">⬇️ JSON 파일 다운로드</button>
