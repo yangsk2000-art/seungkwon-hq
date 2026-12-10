@@ -1,7 +1,13 @@
 {
   "hq_name": "승권 대장 본부",
   "owner_label": "승권 대장님 전용",
-  "updated_at": "2026-12-10 09:17:34",
+  "updated_at": "2026-12-10 09:23:45",
+  "notifications": {
+    "browser_notify": true,
+    "chat_push": true,
+    "poll_seconds": 60,
+    "note": "새 보고·지시는 60초마다 갱신, 브라우저 알림은 탭이 열려 있을 때 동작"
+  },
   "stats": {
     "active_schedules": 19,
     "paused_schedules": 25,
