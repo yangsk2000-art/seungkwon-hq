@@ -169,8 +169,17 @@
       </div>
 
       <div class="status-row">
-        <span class="stat-pill"><span class="dot green pulse"></span> 60초마다 자동 동기화</span>
-        <span class="stat-pill muted">🕒 마지막 동기화 <span id="directive-sync-time">-</span></span>
+        <span class="stat-pill"><span class="dot green pulse"></span> 마지막 GitHub 동기화: <span id="directive-sync-time">-</span></span>
+        <span class="stat-pill muted">60초마다 자동 갱신</span>
+      </div>
+
+      <div class="schedule-block notify-card">
+        <h3>🔔 알림</h3>
+        <div class="notify-row">
+          <button id="notify-toggle" class="chip-btn">🔔 알림 켜기</button>
+          <span id="notify-status" class="notify-status">알림 꺼짐</span>
+        </div>
+        <p class="directive-hint">새 보고나 지시가 들어오면 이 탭에서 알림으로 띄워요. 페이지를 닫으면 브라우저 알림은 오지 않아요.</p>
       </div>
 
       <div class="schedule-block report-block">
@@ -189,6 +198,7 @@
           </div>
         </form>
         <p class="directive-hint">등록한 보고는 이 브라우저의 localStorage에 저장돼 새로고침해도 남아요. 최신순으로 위에 보여요.</p>
+        <p class="directive-hint">브라우저에서 등록한 보고는 이 기기에만 저장돼요. 채팅에서 방글이에게 보고 내용을 알려주면 GitHub에 올려서 모든 기기에 60초 안에 보여요.</p>
       </div>
 
       <div class="filter-pills directive-filters" role="group" aria-label="지시 상태 필터">
@@ -221,6 +231,7 @@
           </div>
         </form>
         <p class="directive-hint">등록한 지시는 이 브라우저의 localStorage에 저장돼 새로고침해도 남아요. 진행률 100%면 완료, 0%면 대기로 표시돼요.</p>
+        <p class="directive-hint">브라우저에서 등록한 지시는 이 기기에만 저장돼요. 채팅에서 방글이에게 지시를 주면 GitHub에 올려서 모든 기기에 60초 안에 보여요.</p>
       </div>
 
       <div class="schedule-block">
@@ -234,6 +245,8 @@
       </div>
     </section>
   </div>
+
+  <div id="toast-wrap" class="toast-wrap" aria-live="polite"></div>
 
   <script src="app.js"></script>
 </body>

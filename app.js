@@ -9,6 +9,12 @@ const state = {
   userMemos: JSON.parse(localStorage.getItem("seungkwon_hq_memos") || "[]"),
   localDirectives: JSON.parse(localStorage.getItem("seungkwon_hq_directives") || "[]"),
   localReports: JSON.parse(localStorage.getItem("seungkwon_hq_reports") || "[]"),
+  // 브라우저 알림: 켜짐 여부 + 이미 본 보고·지시 id 추적
+  notifyOn: localStorage.getItem("seungkwon_hq_notify") === "on",
+  seenIds: new Set(JSON.parse(localStorage.getItem("seungkwon_hq_seen") || "[]")),
+  seenInitialized: false,
+  unseenCount: 0,
+  baseTitle: document.title,
 };
 
 let autoRefreshTimer = null;
@@ -62,7 +68,7 @@ function renderDirectives() {
         <div class="item-meta">
           <span>👤 ${escapeHtml(d.owner)}</span>
           <span>🕒 ${escapeHtml(d.updated_at)}</span>
-          ${d.source === "local" ? `<span>💾 내 브라우저 저장</span>` : ""}
+          ${d.source === "local" ? `<span class="badge local-only">이 기기에만 있음</span>` : ""}
         </div>
         <div class="progress-track" role="progressbar" aria-valuenow="${d.progress}" aria-valuemin="0" aria-valuemax="100">
           <div class="progress-fill" style="width: ${Math.max(0, Math.min(100, d.progress))}%"></div>
@@ -115,7 +121,7 @@ function renderReports() {
         <div class="item-meta">
           <span>👤 ${escapeHtml(r.agent || "테무 비서")}</span>
           <span>🕒 ${escapeHtml(r.time)}</span>
-          ${r.source === "local" ? `<span>💾 내 브라우저 저장</span>` : ""}
+          ${r.source === "local" ? `<span class="badge local-only">이 기기에만 있음</span>` : ""}
         </div>
         <p class="item-desc">${escapeHtml(r.detail)}</p>
       </article>
@@ -126,6 +132,95 @@ function renderReports() {
 
 function saveLocalReports() {
   localStorage.setItem("seungkwon_hq_reports", JSON.stringify(state.localReports));
+}
+
+// ---- 브라우저 알림 (새 보고·지시 감지) ----
+function saveSeenIds() {
+  localStorage.setItem("seungkwon_hq_seen", JSON.stringify([...state.seenIds]));
+}
+
+function updateNotifyUI() {
+  const btn = document.getElementById("notify-toggle");
+  const statusEl = document.getElementById("notify-status");
+  if (!btn || !statusEl) return;
+  if (!("Notification" in window)) {
+    btn.textContent = "🔔 알림 켜기";
+    btn.disabled = true;
+    statusEl.textContent = "이 브라우저는 알림을 지원하지 않아요";
+    return;
+  }
+  btn.disabled = false;
+  if (Notification.permission === "denied") {
+    btn.textContent = "🔔 알림 꺼짐";
+    statusEl.textContent = "브라우저 설정에서 알림을 허용해야 해요";
+    return;
+  }
+  if (state.notifyOn && Notification.permission === "granted") {
+    btn.textContent = "🔔 알림 켜짐";
+    statusEl.textContent = "알림 켜짐 — 이 탭이 열려 있을 때 새 보고·지시를 알려줘요";
+  } else {
+    btn.textContent = "🔔 알림 켜기";
+    statusEl.textContent = "알림 꺼짐 — 이 탭이 열려 있을 때 새 보고·지시를 알려줘요";
+  }
+}
+
+function showToast(text) {
+  const wrap = document.getElementById("toast-wrap");
+  if (!wrap) return;
+  const el = document.createElement("div");
+  el.className = "toast";
+  el.textContent = text;
+  wrap.appendChild(el);
+  setTimeout(() => el.remove(), 5000);
+}
+
+function updateTitleBadge() {
+  document.title =
+    state.unseenCount > 0 ? `(새 보고 ${state.unseenCount}건) ${state.baseTitle}` : state.baseTitle;
+}
+
+function notifyNewItems(newReports, newDirectives) {
+  newReports.forEach((r) => {
+    showToast(`📡 새 보고: ${r.title}`);
+    if (state.notifyOn && "Notification" in window && Notification.permission === "granted") {
+      try {
+        new Notification("승권 본부 새 보고", { body: r.title });
+      } catch (err) {
+        /* 브라우저 알림 실패 시 토스트만 유지 */
+      }
+    }
+  });
+  newDirectives.forEach((d) => {
+    showToast(`📋 새 지시: ${d.title}`);
+    if (state.notifyOn && "Notification" in window && Notification.permission === "granted") {
+      try {
+        new Notification("승권 본부 새 지시", { body: d.title });
+      } catch (err) {
+        /* 브라우저 알림 실패 시 토스트만 유지 */
+      }
+    }
+  });
+  state.unseenCount += newReports.length + newDirectives.length;
+  updateTitleBadge();
+}
+
+function detectNewItems() {
+  const jsonReports = state.data?.reports || [];
+  const jsonDirectives = state.data?.directives || [];
+  if (!state.seenInitialized) {
+    // 첫 로딩: 기존 항목을 전부 본 것으로 기록 (처음부터 알림 폭주 방지)
+    [...jsonReports, ...jsonDirectives].forEach((item) => state.seenIds.add(item.id));
+    state.localReports.forEach((r) => state.seenIds.add(r.id));
+    state.localDirectives.forEach((d) => state.seenIds.add(d.id));
+    state.seenInitialized = true;
+    saveSeenIds();
+    return;
+  }
+  const newReports = jsonReports.filter((r) => !state.seenIds.has(r.id));
+  const newDirectives = jsonDirectives.filter((d) => !state.seenIds.has(d.id));
+  [...newReports, ...newDirectives].forEach((item) => state.seenIds.add(item.id));
+  if (newReports.length || newDirectives.length) saveSeenIds();
+  if (newReports.length || newDirectives.length) notifyNewItems(newReports, newDirectives);
 }
 
 function formatDirectiveTime(date) {
@@ -141,6 +236,11 @@ function switchTab(tabId) {
   document.querySelectorAll(".tab-panel").forEach((p) => {
     p.classList.toggle("active", p.id === `tab-${tabId}`);
   });
+  if (tabId === "directives") {
+    // 지시보드를 열면 새 보고 확인으로 간주, 제목 배지 해제
+    state.unseenCount = 0;
+    updateTitleBadge();
+  }
 }
 
 function updateRoomQuickCard(roomKey) {
@@ -370,6 +470,7 @@ async function loadStatus() {
     const res = await fetch(`data/status.json?t=${Date.now()}`);
     state.data = await res.json();
     renderAll();
+    detectNewItems();
     liveText.textContent = "실시간 연결";
   } catch (err) {
     liveText.textContent = "연결 확인 필요";
@@ -448,6 +549,34 @@ document.getElementById("user-memo-list").addEventListener("click", (e) => {
 
 document.getElementById("refresh-btn").addEventListener("click", loadStatus);
 
+// 알림 켜기/끄기 (Notification API 권한 요청)
+document.getElementById("notify-toggle").addEventListener("click", async () => {
+  if (!("Notification" in window)) {
+    updateNotifyUI();
+    return;
+  }
+  if (Notification.permission === "denied") {
+    updateNotifyUI();
+    return;
+  }
+  if (Notification.permission === "granted") {
+    state.notifyOn = !state.notifyOn;
+    if (state.notifyOn) {
+      localStorage.setItem("seungkwon_hq_notify", "on");
+    } else {
+      localStorage.removeItem("seungkwon_hq_notify");
+    }
+    updateNotifyUI();
+    return;
+  }
+  const result = await Notification.requestPermission();
+  if (result === "granted") {
+    state.notifyOn = true;
+    localStorage.setItem("seungkwon_hq_notify", "on");
+  }
+  updateNotifyUI();
+});
+
 // Directives board: 필터
 document.querySelectorAll(".dfilter-btn").forEach((btn) => {
   btn.addEventListener("click", () => {
@@ -466,7 +595,7 @@ document.getElementById("directive-form").addEventListener("submit", (e) => {
   const owner = document.getElementById("directive-owner").value;
   const progress = Math.max(0, Math.min(100, Number(document.getElementById("directive-progress").value) || 0));
   const status = progress >= 100 ? "완료" : progress <= 0 ? "대기" : "진행중";
-  state.localDirectives.unshift({
+  const newDirective = {
     id: `local-${Date.now()}`,
     title,
     from: "승권 대장님",
@@ -475,7 +604,10 @@ document.getElementById("directive-form").addEventListener("submit", (e) => {
     progress,
     updated_at: formatDirectiveTime(new Date()),
     detail: "직접 등록한 지시",
-  });
+  };
+  state.localDirectives.unshift(newDirective);
+  state.seenIds.add(newDirective.id); // 직접 등록한 지시는 알림 대상에서 제외
+  saveSeenIds();
   saveLocalDirectives();
   document.getElementById("directive-title").value = "";
   document.getElementById("directive-progress").value = "0";
@@ -489,14 +621,17 @@ document.getElementById("report-form").addEventListener("submit", (e) => {
   const detail = document.getElementById("report-detail").value.trim();
   if (!title || !detail) return;
   const level = document.getElementById("report-level").value;
-  state.localReports.unshift({
+  const newReport = {
     id: `local-rep-${Date.now()}`,
     time: formatDirectiveTime(new Date()),
     agent: "테무 비서",
     title,
     detail,
     level,
-  });
+  };
+  state.localReports.unshift(newReport);
+  state.seenIds.add(newReport.id); // 직접 등록한 보고는 알림 대상에서 제외
+  saveSeenIds();
   saveLocalReports();
   document.getElementById("report-title").value = "";
   document.getElementById("report-detail").value = "";
@@ -540,3 +675,4 @@ document.getElementById("directive-export-download").addEventListener("click", (
 
 loadStatus();
 startAutoRefresh();
+updateNotifyUI();

@@ -836,3 +836,53 @@ body {
 .report-form {
   margin-top: 4px;
 }
+
+/* Notifications (브라우저 알림 + 토스트) */
+.notify-card {
+  margin-bottom: 16px;
+}
+
+.notify-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-top: 8px;
+}
+
+.notify-status {
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--muted);
+}
+
+.badge.local-only {
+  background: #eef2ff;
+  color: #3730a3;
+}
+
+.toast-wrap {
+  position: fixed;
+  left: 50%;
+  bottom: 20px;
+  transform: translateX(-50%);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  align-items: center;
+  z-index: 100;
+  width: min(92vw, 560px);
+  pointer-events: none;
+}
+
+.toast {
+  background: #2f241c;
+  color: #fffdf9;
+  border-radius: 12px;
+  padding: 12px 16px;
+  font-size: 13px;
+  font-weight: 700;
+  box-shadow: 0 8px 24px rgba(72, 46, 20, 0.25);
+  width: 100%;
+  text-align: center;
+}
