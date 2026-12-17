@@ -1,7 +1,7 @@
 {
   "hq_name": "승권 대장 본부",
   "owner_label": "승권 대장님 전용",
-  "updated_at": "2026-12-16 16:42",
+  "updated_at": "2026-12-17 17:40",
   "notifications": {
     "browser_notify": true,
     "chat_push": true,
@@ -13,7 +13,7 @@
     "paused_schedules": 25,
     "today_completed": 8,
     "agents_online": 7,
-    "agents_total": 8,
+    "agents_total": 11,
     "rooms_active": 4
   },
   "agents": [
@@ -104,6 +104,39 @@
       "status_label": "가동 중",
       "tasks_count": 1,
       "highlight": "매일 09:30 신규 무로그인 이벤트 탐색·검증·응모 (2026-12-12 첫 실행)"
+    },
+    {
+      "id": "claude",
+      "name": "클로드 고문",
+      "role": "외부 AI 자문 · 문서·분석 검토",
+      "room": "자문실",
+      "emoji": "🟠",
+      "status": "standby",
+      "status_label": "자리 마련됨",
+      "tasks_count": 0,
+      "highlight": "승권 대장님 지시로 합류 (2026-12-17) · 호출 시 자문"
+    },
+    {
+      "id": "chatgpt",
+      "name": "챗GPT 고문",
+      "role": "외부 AI 자문 · 아이디어·기획 검토",
+      "room": "자문실",
+      "emoji": "🟢",
+      "status": "standby",
+      "status_label": "자리 마련됨",
+      "tasks_count": 0,
+      "highlight": "승권 대장님 지시로 합류 (2026-12-17) · 호출 시 자문"
+    },
+    {
+      "id": "gemini",
+      "name": "제미나이 고문",
+      "role": "외부 AI 자문 · 검색·자료 검토",
+      "room": "자문실",
+      "emoji": "🔵",
+      "status": "standby",
+      "status_label": "자리 마련됨",
+      "tasks_count": 0,
+      "highlight": "승권 대장님 지시로 합류 (2026-12-17) · 호출 시 자문"
     }
   ],
   "tasks": [
