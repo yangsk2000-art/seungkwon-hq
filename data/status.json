@@ -1,7 +1,7 @@
 {
   "hq_name": "승권 대장 본부",
   "owner_label": "승권 대장님 전용",
-  "updated_at": "2026-12-22 15:34",
+  "updated_at": "2026-12-22 15:36",
   "notifications": {
     "browser_notify": true,
     "chat_push": true,
@@ -38,6 +38,17 @@
       "status_label": "가동 중",
       "tasks_count": 3,
       "highlight": "네이버 중단 — 티스토리·블로거 집중, 애드센스 승인 목표 (12/11 23:20 지시)"
+    },
+    {
+      "id": "gemini",
+      "name": "제미나이 에이전트 부실장",
+      "role": "씨리얼 실장 직속 부실장 · 자료·검색 + 실행 업무 분산 총괄",
+      "room": "작업실 A",
+      "emoji": "🔷",
+      "status": "online",
+      "status_label": "승진·가동 중",
+      "tasks_count": 0,
+      "highlight": "승권 대장님 지시로 부실장 승진, 씨리얼 실장 아래로 배치 (2026-12-22)"
     },
     {
       "id": "content",
@@ -126,17 +137,6 @@
       "status_label": "자리 마련됨",
       "tasks_count": 0,
       "highlight": "승권 대장님 지시로 합류 (2026-12-17) · 호출 시 자문"
-    },
-    {
-      "id": "gemini",
-      "name": "제미나이 에이전트",
-      "role": "외부 AI 에이전트 · 자료·검색 + 실행 업무 분산 담당",
-      "room": "자문실",
-      "emoji": "🔷",
-      "status": "standby",
-      "status_label": "입사 완료",
-      "tasks_count": 0,
-      "highlight": "승권 대장님 지시로 제미나이 고문 자리를 교체해 입사 (2026-12-22) · 뮤즈 본부장이 업무를 분산해 재지시"
     },
     {
       "id": "antigravity",
@@ -851,6 +851,14 @@
     }
   ],
   "reports": [
+    {
+      "id": "rep-20261222-03",
+      "time": "2026-12-22 15:36",
+      "agent": "뮤즈 본부장",
+      "title": "제미나이 에이전트 부실장 승진",
+      "detail": "제미나이 에이전트를 부실장으로 승진시켜 씨리얼 실장 아래에 배치. 자료·검색과 실행 업무 분산을 총괄.",
+      "level": "정보"
+    },
     {
       "id": "rep-20261222-02",
       "time": "2026-12-22 15:34",
