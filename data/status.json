@@ -1,7 +1,7 @@
 {
   "hq_name": "승권 대장 본부",
   "owner_label": "승권 대장님 전용",
-  "updated_at": "2026-12-21 14:17",
+  "updated_at": "2026-12-22 14:51",
   "notifications": {
     "browser_notify": true,
     "chat_push": true,
@@ -13,7 +13,7 @@
     "paused_schedules": 25,
     "today_completed": 10,
     "agents_online": 7,
-    "agents_total": 11,
+    "agents_total": 12,
     "rooms_active": 4
   },
   "agents": [
@@ -137,6 +137,17 @@
       "status_label": "자리 마련됨",
       "tasks_count": 0,
       "highlight": "승권 대장님 지시로 합류 (2026-12-17) · 호출 시 자문"
+    },
+    {
+      "id": "antigravity",
+      "name": "안티그래비티 고문",
+      "role": "외부 AI 실행 고문 · 코딩·자동화·사이트 제작 실행",
+      "room": "자문실",
+      "emoji": "🟣",
+      "status": "standby",
+      "status_label": "입사 완료",
+      "tasks_count": 0,
+      "highlight": "승권 대장님 지시로 합류 (2026-12-22) · 뮤즈 본부장이 지시문 작성해 재지시, 결과물 검수 후 보고"
     }
   ],
   "tasks": [
@@ -840,6 +851,14 @@
     }
   ],
   "reports": [
+    {
+      "id": "rep-20261222-01",
+      "time": "2026-12-22 14:51",
+      "agent": "뮤즈 본부장",
+      "title": "안티그래비티 고문 입사",
+      "detail": "Google Antigravity 설치·로그인·파일 생성 테스트 완료. 자문실 4번째 고문으로 편성, 코딩·자동화·사이트 제작 실행 담당. 뮤즈 본부장이 필요 시 지시문을 만들어 재지시하고 결과물을 검수해 보고.",
+      "level": "정보"
+    },
     {
       "id": "rep-20261221-01",
       "time": "2026-12-21 09:49",
